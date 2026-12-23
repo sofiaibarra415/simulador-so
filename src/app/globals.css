@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbe9cf;
+  --color-milk: #fff8ea;
+  --color-ink: #2b1512;
+  --color-red: #cf2418;
+  --color-orange: #f08a24;
+  --color-pink: #f5a3bd;
+  --color-mustard: #f2b632;
+  --color-olive: #a9b84a;
+  --color-forest: #3c5b36;
+  --color-teal: #1f6f68;
+  --font-sans: var(--font-body), sans-serif;
+  --font-display: var(--font-heading), sans-serif;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-red);
+  color: var(--color-milk);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* The wallpapers of the collage. */
+@utility paper-stripes-olive {
+  background: repeating-linear-gradient(90deg, #dcd9a4 0 1rem, #f3e6bf 1rem 2rem);
+}
+@utility paper-checks {
+  background: repeating-conic-gradient(var(--color-red) 0 25%, var(--color-pink) 0 50%) 0 0 / 4.5rem 4.5rem;
+}
+@utility paper-stripes-orange {
+  background: repeating-linear-gradient(90deg, var(--color-orange) 0 1rem, var(--color-mustard) 1rem 2rem);
+}
+@utility paper-dots {
+  background: radial-gradient(circle, #56794d 0.35rem, transparent 0.4rem) 0 0 / 1.75rem 1.75rem
+    var(--color-forest);
+}
+
+/* A program waiting for its turn, in the Gantt chart. */
+@utility waiting-lines {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, currentColor 55%, transparent) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+@keyframes working {
+  50% {
+    transform: translateY(-4%) rotate(1.5deg);
+  }
+}
+@utility animate-working {
+  animation: working 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
